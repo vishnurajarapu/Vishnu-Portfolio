@@ -1,0 +1,202 @@
+.certs__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+@media (min-width: 880px) {
+  .certs__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.certs__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+
+.certs__title em {
+  font-style: italic;
+}
+
+.certs__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.certs__filter {
+  padding: 0.48rem 1rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--forest-22);
+  color: var(--forest-75);
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
+}
+
+.certs__filter:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.certs__filter:active {
+  transform: scale(0.97);
+}
+
+.certs__filter.is-active {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+/* Ledger List with Architectural Rule Draw */
+.certs__list-wrap {
+  position: relative;
+}
+
+.certs__list-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background-color: var(--forest);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.has-js .certs__list-wrap::before {
+  transform: scaleX(0);
+  transition: transform var(--dur-rule) var(--ease-architect) 40ms;
+}
+
+.has-js .certs__list-wrap.is-visible::before {
+  transform: scaleX(1);
+}
+
+.certs__list {
+  list-style: none;
+}
+
+.certs__row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.85rem 1.25rem;
+  padding-block: clamp(1.6rem, 3vw, 2.2rem);
+  border-bottom: 1px solid var(--forest-22);
+  align-items: baseline;
+  transition:
+    background-color var(--dur-ui) var(--ease-editorial),
+    border-bottom-color var(--dur-ui) var(--ease-editorial);
+}
+
+@media (min-width: 820px) {
+  .certs__row {
+    grid-template-columns: 56px 1fr auto;
+    gap: 2rem;
+  }
+}
+
+.is-visible .certs__row--animated {
+  animation: filterFadeIn 340ms var(--ease-editorial) var(--row-delay, 0ms) both;
+}
+
+.certs__row:hover {
+  background-color: var(--forest-04);
+  border-bottom-color: var(--forest);
+}
+
+.certs__index,
+.certs__main {
+  transition: transform var(--dur-ui) var(--ease-architect);
+}
+
+.certs__row:hover .certs__index,
+.certs__row:hover .certs__main {
+  transform: translateX(6px);
+}
+
+.certs__index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--forest-60);
+}
+
+.certs__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.certs__item-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.3vw, 1.88rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--forest);
+}
+
+.certs__issuer {
+  font-size: 0.94rem;
+  color: var(--forest-75);
+}
+
+.certs__meta {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+@media (min-width: 820px) {
+  .certs__meta {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+  }
+}
+
+.certs__type {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.72rem;
+  border: 1px solid var(--forest-35);
+  color: var(--forest);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.certs__row:hover .certs__type {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+.certs__year {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--forest-60);
+}

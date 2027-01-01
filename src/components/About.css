@@ -1,0 +1,143 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+@media (min-width: 920px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.about__quote {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  max-width: 18ch;
+}
+
+.about__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  font-size: clamp(0.96rem, 1.1vw, 1.04rem);
+  line-height: 1.78;
+  color: var(--ivory-78);
+  padding-top: 0.45rem;
+}
+
+/* Areas of Interest Index with Architectural Rule Draw */
+.about__interests {
+  position: relative;
+}
+
+.about__interests::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background-color: var(--ivory-36);
+  transform-origin: left center;
+}
+
+.has-js .about__interests::before {
+  transform: scaleX(0);
+  transition: transform var(--dur-rule) var(--ease-architect) 40ms;
+}
+
+.has-js .about__interests.is-visible::before {
+  transform: scaleX(1);
+}
+
+.about__interests-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory-62);
+  border-bottom: 1px solid var(--ivory-14);
+}
+
+.about__interest-list {
+  list-style: none;
+}
+
+.about__interest-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 0.35rem 1.25rem;
+  padding-block: clamp(1.1rem, 2vw, 1.45rem);
+  border-bottom: 1px solid var(--ivory-14);
+  align-items: baseline;
+  transition:
+    background-color var(--dur-ui) var(--ease-editorial),
+    border-bottom-color var(--dur-ui) var(--ease-editorial);
+}
+
+@media (min-width: 780px) {
+  .about__interest-item {
+    grid-template-columns: 64px minmax(220px, 0.9fr) 1.2fr;
+    gap: 1.5rem;
+  }
+}
+
+.about__interest-item:hover {
+  background-color: var(--ivory-05);
+  border-bottom-color: var(--ivory-36);
+}
+
+.about__interest-num,
+.about__interest-title {
+  transition: transform var(--dur-ui) var(--ease-architect);
+}
+
+.about__interest-item:hover .about__interest-num,
+.about__interest-item:hover .about__interest-title {
+  transform: translateX(6px);
+}
+
+.about__interest-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ivory-62);
+}
+
+.about__interest-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+
+.about__interest-detail {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: var(--ivory-62);
+  line-height: 1.55;
+  transition: color var(--dur-ui) var(--ease-editorial);
+}
+
+.about__interest-item:hover .about__interest-detail {
+  color: var(--ivory-90);
+}
+
+@media (min-width: 780px) {
+  .about__interest-detail {
+    grid-column: auto;
+    text-align: right;
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VR Monogram">
+  <rect width="64" height="64" fill="#183B32" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#F3EFE5" stroke-width="1.25" stroke-opacity="0.45" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#F3EFE5"
+    font-family="Georgia, serif"
+    font-size="28"
+    font-weight="500"
+    letter-spacing="-1"
+  >VR.</text>
+</svg>

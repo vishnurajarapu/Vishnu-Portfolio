@@ -1,0 +1,158 @@
+.skills {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--forest-14);
+}
+
+@media (max-width: 859px) {
+  .skills {
+    padding-top: 2.75rem;
+  }
+}
+
+.skills__head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  align-items: end;
+}
+
+@media (min-width: 820px) {
+  .skills__head {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+  }
+}
+
+.skills__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+
+.skills__title em {
+  font-style: italic;
+}
+
+.skills__note {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--forest-75);
+  max-width: 46ch;
+}
+
+@media (min-width: 820px) {
+  .skills__note {
+    justify-self: end;
+  }
+}
+
+/* Typographic Skill Matrix with Architectural Rule Draw */
+.skills__matrix {
+  position: relative;
+}
+
+.skills__matrix::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background-color: var(--forest);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.has-js .skills__matrix::before {
+  transform: scaleX(0);
+  transition: transform var(--dur-rule) var(--ease-architect) 40ms;
+}
+
+.has-js .skills__matrix.is-visible::before {
+  transform: scaleX(1);
+}
+
+.skills__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+  padding-block: clamp(1.65rem, 3vw, 2.3rem);
+  border-bottom: 1px solid var(--forest-22);
+  align-items: center;
+  transition:
+    background-color var(--dur-ui) var(--ease-editorial),
+    border-bottom-color var(--dur-ui) var(--ease-editorial);
+}
+
+@media (min-width: 780px) {
+  .skills__row {
+    grid-template-columns: minmax(240px, 0.42fr) 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.skills__row:hover {
+  background-color: var(--forest-04);
+  border-bottom-color: var(--forest);
+}
+
+.skills__category {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  transition: transform var(--dur-ui) var(--ease-architect);
+}
+
+.skills__row:hover .skills__category {
+  transform: translateX(4px);
+}
+
+.skills__index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--forest-60);
+  min-width: 24px;
+}
+
+.skills__category-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.skills__items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 0.9rem;
+}
+
+.skills__item {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--forest);
+  padding: 0.42rem 1.05rem;
+  border: 1px solid var(--forest-22);
+  background-color: var(--ivory);
+  transition:
+    transform var(--dur-fast) var(--ease-architect),
+    background-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.skills__item:hover {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+  transform: translateY(-2px);
+}
